@@ -149,18 +149,6 @@ $$\text{VPC}_{\text{seller}} = \frac{\sigma_{\text{seller}}^2}{\sigma_{\text{sel
 
 ---
 
-## Technical Stack & Tooling
-
-| Domain | Tools / Technologies | Key Libraries & Functions | Purpose |
-|---|---|---|---|
-| **Database Architecture** | PostgreSQL 14+, pgAdmin | DDL, CTEs, B-Tree Indexes, Epoch Differentials | Relational modeling, high-speed joins, automated KPI views |
-| **Data Engineering** | R, Apache Arrow | `DBI`, `RPostgres`, `arrow`, `readr`, `dplyr`, `tidyr` | Database streaming, parquet serialization, longitudinal lag/window transforms |
-| **Statistical Computing** | R Statistical Core (4.x) | `geepack`, `MESS`, `lme4`, `glmmTMB` | GEE estimation, Laplace mixed modeling, Negative Binomial regression |
-| **Model Diagnostics** | R Diagnostics Toolkit | `performance`, `broom`, `MuMIn` | Overdispersion ratio tests, singular fit detection, QIC/AIC/BIC comparison |
-| **Environment** | JupyterLab, R Kernel | Markdown, KaTeX, Python-R interoperability | Reproducible research notebooks and documentation |
-
----
-
 ## Key Empirical Findings
 
 1. **Marginal Impact of Delivery Friction (SQ 1.1):** 
@@ -195,23 +183,3 @@ $$\text{VPC}_{\text{seller}} = \frac{\sigma_{\text{seller}}^2}{\sigma_{\text{sel
 └── LICENSE</code></pre>
 
 ---
-
-## Replication Guide
-
-### 1. Database Initialization
-Execute the SQL scripts sequentially inside your PostgreSQL environment:
-
-<pre><code>psql -U postgres -d postgres -f sql/01_schema_and_indexes.sql
-psql -U postgres -d postgres -f sql/02_analytical_orders_master.sql</code></pre>
-
-### 2. R Environment Setup
-Launch R or JupyterLab and install the required dependencies:
-
-<pre><code>install.packages(c(
-  "DBI", "RPostgres", "dplyr", "tidyr", "lubridate", 
-  "readr", "arrow", "geepack", "MESS", "lme4", 
-  "glmmTMB", "performance", "broom", "ggplot2"
-))</code></pre>
-
-### 3. Notebook Execution
-Open `notebooks/olist-ecommerce-gee-glmm.ipynb`, update your database credentials in Cell `[2]`, and execute all cells sequentially.
