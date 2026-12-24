@@ -53,6 +53,7 @@ Kaggle CSV Files (9 files)
         ├──► Customer Analysis (GEE & Logistic GLMM on 5,869 repeat-buyer orders)
         │
         └──► Seller Analysis (Negative Binomial GLMM & 3-Level Logistic GLMM)
+```
 
 1. Data Engineering (PostgreSQL)
 Schema & Indexing (sql/01_schema_and_indexes.sql): Loaded the raw Kaggle files into 8 relational tables (raw_customers, raw_orders, raw_order_items, raw_order_payments, raw_order_reviews, raw_products, raw_sellers, and raw_category_translation). Added primary/composite keys and B-tree indexes on join keys and timestamps to speed up queries.
